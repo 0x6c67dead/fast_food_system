@@ -1,15 +1,5 @@
-from fastapi import FastAPI, HTTPException, Path
+import uvicorn
+from app.main import app
 
-app = FastAPI()
-
-@app.get("/")
-async def root():
-    return {"mensage": "Hello World!"}
-
-@app.get("/burguer/{qtd_burguer}")
-async def burguer(qtd_burguer: int = Path(gt=0, description="Hamburguer quantity")):
-    return {
-            "burguer": "Tome seus hamburguers",
-            "quantidade": qtd_burguer
-            }
-
+if __name__ == "__main__":
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
